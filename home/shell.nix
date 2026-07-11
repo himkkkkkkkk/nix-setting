@@ -10,6 +10,7 @@
 
     initContent = ''
       export GIT_KEY=REDACTED_GITHUB_TOKEN
+      export KAGGLE_API_TOKEN=REDACTED_KAGGLE_TOKEN
     '';
   };
 
