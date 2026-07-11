@@ -1,8 +1,5 @@
 { lib, config, pkgs, ... }:
 
-let
-  piDir = "${config.home.homeDirectory}/.pi/agent";
-in
 {
   # Pi coding agent — declarative configuration
   # Settings are written as text (not symlinked) so pi can still update
@@ -25,14 +22,9 @@ in
   # Theme — symlinked from the nix store (read-only is fine for themes)
   home.file.".pi/agent/themes/kanagawa.json".source = ./pi/themes/kanagawa.json;
 
-  # Prompt templates — type /config, /coding, /beautify in pi to expand
+  # Prompt templates — type /config, /coding, /beautify, /websearch in pi to expand
   home.file.".pi/agent/prompts/config.md".source = ./pi/prompts/config.md;
   home.file.".pi/agent/prompts/coding.md".source = ./pi/prompts/coding.md;
   home.file.".pi/agent/prompts/beautify.md".source = ./pi/prompts/beautify.md;
-
-  # Skills — pi auto-loads these, or invoke via /skill:websearch
-  home.file.".pi/agent/skills/websearch" = {
-    source = ./pi/skills/websearch;
-    recursive = true;
-  };
+  home.file.".pi/agent/prompts/websearch.md".source = ./pi/prompts/websearch.md;
 }
