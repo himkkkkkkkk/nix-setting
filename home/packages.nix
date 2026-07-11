@@ -68,6 +68,7 @@
       jupyter
       ipython
       pip
+      kaggle
     ]))
     uv
     cargo
