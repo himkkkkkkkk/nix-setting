@@ -36,6 +36,7 @@
     # Productivity
     hugo
     glow
+    ddgr
 
     # System monitoring
     btop

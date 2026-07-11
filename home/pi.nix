@@ -29,4 +29,10 @@ in
   home.file.".pi/agent/prompts/config.md".source = ./pi/prompts/config.md;
   home.file.".pi/agent/prompts/coding.md".source = ./pi/prompts/coding.md;
   home.file.".pi/agent/prompts/beautify.md".source = ./pi/prompts/beautify.md;
+
+  # Skills — pi auto-loads these, or invoke via /skill:websearch
+  home.file.".pi/agent/skills/websearch" = {
+    source = ./pi/skills/websearch;
+    recursive = true;
+  };
 }
