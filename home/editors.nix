@@ -17,7 +17,7 @@
         lsp.display-messages = true;
       };
       keys = {
-        insert."jk" = "normal mode";
+        insert.j.k = "normal_mode";
         normal = {
           esc = [ "collapse_selection" "keep_primary_selection" ];
           space = {
@@ -34,6 +34,28 @@
           name = "nix";
           auto-format = true;
           formatter.command = lib.getExe pkgs.nixfmt;
+        }
+        {
+          name = "python";
+          auto-format = true;
+          formatter.command = lib.getExe pkgs.ruff;
+          formatter.args = ["format" "-"];
+          language-servers = ["pyright"];
+        }
+        {
+          name = "rust";
+          auto-format = true;
+          formatter.command = lib.getExe pkgs.rustfmt;
+        }
+        {
+          name = "typst";
+          auto-format = true;
+          formatter.command = lib.getExe pkgs.typstyle;
+        }
+        {
+          name = "latex";
+          auto-format = true;
+          formatter.command = lib.getExe pkgs.tex-fmt;
         }
       ];
     };

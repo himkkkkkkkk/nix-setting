@@ -62,5 +62,25 @@
 
     # Coding agent
     pi-coding-agent
+
+    # Languages & toolchains
+    python3
+    uv
+    cargo
+    rustc
+    texlive.combined.scheme-full
+    typst
+
+    # LSP servers (auto-detected by Helix)
+    pyright            # Python
+    rust-analyzer      # Rust
+    tinymist           # Typst
+    texlab             # LaTeX
+
+    # Formatters
+    ruff               # Python (also linter)
+    rustfmt            # Rust
+    typstyle           # Typst
+    tex-fmt            # LaTeX
   ];
 }

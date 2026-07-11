@@ -4,6 +4,6 @@
   # WezTerm — GPU-accelerated terminal emulator
   programs.wezterm = {
     enable = true;
-    settings.font_size = 13;
+    settings.font_size = 14;
   };
 }

@@ -9,7 +9,7 @@
     syntaxHighlighting.enable = true;
 
     initContent = ''
-      export GIT_KEY = REDACTED_GITHUB_TOKEN
+      export GIT_KEY=REDACTED_GITHUB_TOKEN
     '';
   };
 

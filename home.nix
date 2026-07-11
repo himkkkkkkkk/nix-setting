@@ -8,6 +8,7 @@
     ./home/terminal.nix
     ./home/dev.nix
     ./home/display.nix
+    ./home/pi.nix
   ];
 
   home.username = "Kazusa";
