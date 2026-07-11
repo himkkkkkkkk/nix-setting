@@ -64,13 +64,16 @@
     pi-coding-agent
 
     # Languages & toolchains
-    python3
+    (python3.withPackages (ps: with ps; [
+      jupyter
+      ipython
+      pip
+    ]))
     uv
     cargo
     rustc
     texlive.combined.scheme-full
     typst
-    jupyter
 
     # LSP servers (auto-detected by Helix)
     pyright            # Python
