@@ -70,6 +70,7 @@
     rustc
     texlive.combined.scheme-full
     typst
+    jupyter
 
     # LSP servers (auto-detected by Helix)
     pyright            # Python
