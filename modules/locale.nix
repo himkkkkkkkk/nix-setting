@@ -10,9 +10,9 @@
     enable = true;
     type = "fcitx5";
     fcitx5.addons = with pkgs; [
-      fcitx5-chinese-addons   # pinyin, shuangpin, wubi
-      fcitx5-gtk              # GTK app support
-      fcitx5-qt               # Qt/KDE app support
+      qt6Packages.fcitx5-chinese-addons   # pinyin, shuangpin, wubi
+      fcitx5-gtk                          # GTK app support
+      fcitx5-qt                           # Qt/KDE app support
     ];
   };
 
