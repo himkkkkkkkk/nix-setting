@@ -1,0 +1,11 @@
+# Default group with Pinyin as the only input method
+[Groups/0]
+Name=Default
+Default Layout=us
+DefaultIM=pinyin
+
+[Groups/0/Items/0]
+Name=pinyin
+
+[GroupOrder]
+0=Default
