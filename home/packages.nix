@@ -19,6 +19,9 @@
     fzf
     zoxide
 
+    # Networking
+    inetutils
+
     # Misc
     cowsay
     file

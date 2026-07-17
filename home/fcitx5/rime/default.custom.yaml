@@ -1,0 +1,8 @@
+# Rime default config — XiaoHe double pinyin (小鹤双拼)
+# Docs: https://github.com/rime/home/wiki/Configuration
+
+patch:
+  schema_list:
+    - schema: double_pinyin_flypy   # 小鹤双拼
+  switcher:
+    abbreviate_options: true

@@ -10,9 +10,9 @@
     enable = true;
     type = "fcitx5";
     fcitx5.addons = with pkgs; [
-      qt6Packages.fcitx5-chinese-addons   # pinyin, shuangpin, wubi
-      fcitx5-gtk                          # GTK app support
-      qt6Packages.fcitx5-qt               # Qt6/KDE app support
+      fcitx5-rime              # Rime input engine (小鹤双拼)
+      fcitx5-gtk               # GTK app support
+      qt6Packages.fcitx5-qt    # Qt6/KDE app support
     ];
   };
 

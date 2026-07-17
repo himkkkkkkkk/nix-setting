@@ -15,7 +15,10 @@
   home.homeDirectory = "/home/Kazusa";
   home.stateVersion = "26.05";
 
-  # fcitx5 input method — XiaoHe double pinyin by default
+  # fcitx5 input method — Rime with XiaoHe double pinyin (小鹤双拼)
   xdg.configFile."fcitx5/profile".source = ./home/fcitx5/profile;
-  xdg.configFile."fcitx5/conf/pinyin.conf".source = ./home/fcitx5/pinyin.conf;
+  home.file.".config/fcitx5/rime" = {
+    source = ./home/fcitx5/rime;
+    recursive = true;
+  };
 }
