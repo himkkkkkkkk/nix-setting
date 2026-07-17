@@ -12,7 +12,7 @@
     fcitx5.addons = with pkgs; [
       qt6Packages.fcitx5-chinese-addons   # pinyin, shuangpin, wubi
       fcitx5-gtk                          # GTK app support
-      fcitx5-qt                           # Qt/KDE app support
+      fcitx5-qt6                          # Qt6/KDE app support
     ];
   };
 
