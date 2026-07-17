@@ -5,6 +5,17 @@
   time.timeZone = "Asia/Shanghai";
   i18n.defaultLocale = "en_US.UTF-8";
 
+  # Chinese input method (fcitx5 + pinyin)
+  i18n.inputMethod = {
+    enable = true;
+    type = "fcitx5";
+    fcitx5.addons = with pkgs; [
+      fcitx5-chinese-addons   # pinyin, shuangpin, wubi
+      fcitx5-gtk              # GTK app support
+      fcitx5-qt               # Qt/KDE app support
+    ];
+  };
+
   # Touchpad with natural scrolling
   services.libinput = {
     enable = true;
