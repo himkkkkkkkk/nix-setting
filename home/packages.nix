@@ -65,7 +65,6 @@
     volumeicon
 
     # Coding agent
-    pi-coding-agent
     nodejs
 
     # Languages & toolchains
