@@ -7,6 +7,9 @@
     "flakes"
   ];
 
+  # Allow unfree packages (NVIDIA drivers)
+  nixpkgs.config.allowUnfree = true;
+
   # Chinese mirrors for faster package downloads
   nix.settings.substituters = [
     "https://mirrors.ustc.edu.cn/nix-channels/store"

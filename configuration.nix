@@ -12,5 +12,6 @@
     ./modules/audio.nix
     ./modules/user.nix
     ./modules/system.nix
+    ./modules/nvidia.nix
   ];
 }
