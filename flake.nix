@@ -21,24 +21,6 @@
       modules = [
         ./configuration.nix
 
-        # Overlay: bump pi-coding-agent to latest release
-        ({ pkgs, ... }: {
-          nixpkgs.overlays = [
-            (final: prev: {
-              pi-coding-agent = prev.pi-coding-agent.overrideAttrs (old: {
-                version = "0.82.1";
-                src = prev.fetchFromGitHub {
-                  owner = "earendil-works";
-                  repo = "pi";
-                  rev = "v0.82.1";
-                  hash = "sha256-LESpgd/KUoNqdBfnd1oyMN8coKm0Odbo9GYkUDry8Zk=";
-                };
-                npmDepsHash = "sha256-5pHRwxpKg95/phOcYHeWdvPJNtSOhiw7PRoVxsuh0RM=";
-              });
-            })
-          ];
-        })
-
 	home-manager.nixosModules.home-manager
           {
             home-manager.useGlobalPkgs = true;

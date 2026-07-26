@@ -66,6 +66,7 @@
 
     # Coding agent
     pi-coding-agent
+    nodejs
 
     # Languages & toolchains
     (python3.withPackages (ps: with ps; [
