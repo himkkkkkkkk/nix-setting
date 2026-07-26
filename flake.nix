@@ -33,6 +33,7 @@
                   rev = "v0.82.1";
                   hash = "sha256-LESpgd/KUoNqdBfnd1oyMN8coKm0Odbo9GYkUDry8Zk=";
                 };
+                npmDepsHash = "sha256-5pHRwxpKg95/phOcYHeWdvPJNtSOhiw7PRoVxsuh0RM=";
               });
             })
           ];
