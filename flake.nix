@@ -17,12 +17,26 @@
   };
 
   outputs = inputs@{ self, nixpkgs, home-manager, ... }: {
-    # TODO 请将下面的 my-nixos 替换成你的 hostname
     nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
       modules = [
-        # 这里导入之前我们使用的 configuration.nix，
-        # 这样旧的配置文件仍然能生效
         ./configuration.nix
+
+        # Overlay: bump pi-coding-agent to latest release
+        ({ pkgs, ... }: {
+          nixpkgs.overlays = [
+            (final: prev: {
+              pi-coding-agent = prev.pi-coding-agent.overrideAttrs (old: {
+                version = "0.82.1";
+                src = prev.fetchFromGitHub {
+                  owner = "earendil-works";
+                  repo = "pi";
+                  rev = "v0.82.1";
+                  hash = "sha256-LESpgd/KUoNqdBfnd1oyMN8coKm0Odbo9GYkUDry8Zk=";
+                };
+              });
+            })
+          ];
+        })
 
 	home-manager.nixosModules.home-manager
           {
