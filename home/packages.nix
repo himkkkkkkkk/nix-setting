@@ -73,6 +73,7 @@
       ipython
       pip
       kaggle
+      huggingface-hub
     ]))
     uv
     cargo
