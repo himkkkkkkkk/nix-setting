@@ -21,12 +21,7 @@
       add_newline = false;
       aws.disabled = true;
       gcloud.disabled = true;
-      format = ''
-        $directory\
-        $git_branch\
-        $git_status\
-        $line_break\
-        $character'';
+      format = "$directory$git_branch$git_status$line_break$character";
 
       directory = {
         style = "blue";
