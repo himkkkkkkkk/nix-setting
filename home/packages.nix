@@ -64,6 +64,15 @@
     mako
     swaylock
     xwayland-satellite
+    swaybg
+    cliphist
+    wl-clipboard
+    playerctl
+    brightnessctl
+    flameshot
+    wlogout
+    nautilus
+    nerd-fonts.jetbrains-mono
 
     # Coding agent & Node.js toolchain (from unstable channel)
     unstable.pi-coding-agent

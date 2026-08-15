@@ -1,0 +1,76 @@
+{
+  "layer": "top",
+  "position": "top",
+  "height": 30,
+  "spacing": 4,
+  "margin-top": 8,
+  "margin-left": 8,
+  "margin-right": 8,
+  "reload_style_on_change": true,
+
+  "modules-left": ["niri/workspaces"],
+  "modules-center": ["clock"],
+  "modules-right": [
+    "pulseaudio",
+    "network",
+    "cpu",
+    "memory",
+    "custom/power"
+  ],
+
+  "niri/workspaces": {
+    "disable-scroll": true,
+    "format": "{icon}",
+    "format-icons": {
+      "1": "1",
+      "2": "2",
+      "3": "3",
+      "4": "4",
+      "5": "5",
+      "6": "6",
+      "7": "7",
+      "8": "8",
+      "9": "9",
+      "default": ""
+    }
+  },
+
+  "clock": {
+    "format": "{:%H:%M  %a %d}",
+    "tooltip-format": "{:%Y-%m-%d %H:%M:%S}"
+  },
+
+  "pulseaudio": {
+    "format": "{icon} {volume}%",
+    "format-muted": "🔇",
+    "format-icons": {
+      "default": ["🔈", "🔉", "🔊"]
+    },
+    "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+    "scroll-step": 5
+  },
+
+  "network": {
+    "format-wifi": "📶 {essid}",
+    "format-ethernet": "🖧 {ifname}",
+    "format-disconnected": "📡",
+    "tooltip-format": "{ifname} {ipaddr}",
+    "on-click": "nmcli radio wifi on"
+  },
+
+  "cpu": {
+    "format": "🖥 {usage}%",
+    "interval": 2
+  },
+
+  "memory": {
+    "format": "🧠 {used:0.1f}G",
+    "interval": 5
+  },
+
+  "custom/power": {
+    "format": "⏻",
+    "tooltip": "Power menu",
+    "on-click": "wlogout"
+  }
+}

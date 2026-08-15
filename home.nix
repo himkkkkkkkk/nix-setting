@@ -11,13 +11,20 @@
     ./home/pi.nix
   ];
 
-  home.sessionVariables.NPM_CONFIG_PREFIX = "$HOME/.npm-global"; 
-  home.sessionPath = [ "$HOME/.npm-global/bin" ];
-
   home.username = "Kazusa";
   home.homeDirectory = "/home/Kazusa";
   home.stateVersion = "26.05";
 
   # niri compositor config
   xdg.configFile."niri/config.kdl".source = ./home/niri/config.kdl;
+
+  # waybar (status bar)
+  xdg.configFile."waybar/config.jsonc".source = ./home/waybar/config.jsonc;
+  xdg.configFile."waybar/style.css".source = ./home/waybar/style.css;
+
+  # fuzzel (launcher)
+  xdg.configFile."fuzzel/fuzzel.ini".source = ./home/fuzzel/fuzzel.ini;
+
+  # mako (notifications)
+  xdg.configFile."mako/config".source = ./home/mako/config;
 }
