@@ -1,1 +1,6 @@
 result
+
+# Secrets — never commit API tokens
+secrets.zsh
+*.secret
+*.token

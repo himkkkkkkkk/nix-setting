@@ -9,8 +9,10 @@
     syntaxHighlighting.enable = true;
 
     initContent = ''
-      export GIT_KEY=REDACTED_GITHUB_TOKEN
-      export KAGGLE_API_TOKEN=REDACTED_KAGGLE_TOKEN
+      # Load secrets from a local, gitignored file
+      if [ -f "$HOME/.config/zsh/secrets.zsh" ]; then
+        source "$HOME/.config/zsh/secrets.zsh"
+      fi
     '';
   };
 
