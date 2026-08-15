@@ -171,7 +171,7 @@ animations {
 spawn-at-startup "waybar"
 spawn-at-startup "xwayland-satellite"
 spawn-at-startup "mako"
-spawn-at-startup "~/.config/niri/autostart.sh"
+spawn-sh-at-startup "~/.config/niri/autostart.sh"
 spawn-at-startup "nm-applet"
 
 // Hotkey overlay
