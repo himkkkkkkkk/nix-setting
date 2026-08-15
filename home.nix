@@ -17,4 +17,7 @@
   home.username = "Kazusa";
   home.homeDirectory = "/home/Kazusa";
   home.stateVersion = "26.05";
+
+  # niri compositor config
+  xdg.configFile."niri/config.kdl".source = ./home/niri/config.kdl;
 }

@@ -20,10 +20,8 @@
   # System-wide packages
   environment.systemPackages = with pkgs; [
     vim
-    trayer
     firefox
     git
-    nitrogen
   ];
 
   # Firefox browser

@@ -58,11 +58,12 @@
     pciutils
     usbutils
 
-    # Desktop (X11)
-    xmobar
-    picom
-    xsetroot
-    volumeicon
+    # Desktop (Wayland/niri)
+    waybar
+    fuzzel
+    mako
+    swaylock
+    xwayland-satellite
 
     # Coding agent & Node.js toolchain (from unstable channel)
     unstable.pi-coding-agent
