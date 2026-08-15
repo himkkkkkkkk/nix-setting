@@ -1,4 +1,4 @@
-{ lib, config, pkgs, ... }:
+{ lib, config, pkgs, unstable, ... }:
 
 {
   home.packages = with pkgs; [
@@ -64,7 +64,10 @@
     xsetroot
     volumeicon
 
-    # Coding agent
+    # Coding agent & Node.js toolchain (from unstable channel)
+    unstable.pi-coding-agent
+    unstable.nodejs
+    unstable.pnpm
 
     # Languages & toolchains
     (python3.withPackages (ps: with ps; [
