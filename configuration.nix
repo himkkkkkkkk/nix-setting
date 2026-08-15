@@ -13,5 +13,6 @@
     ./modules/user.nix
     ./modules/system.nix
     ./modules/nvidia.nix
+    ./modules/nix-ld.nix
   ];
 }

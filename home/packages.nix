@@ -65,8 +65,6 @@
     volumeicon
 
     # Coding agent
-    nodejs
-    pnpm
 
     # Languages & toolchains
     (python3.withPackages (ps: with ps; [
