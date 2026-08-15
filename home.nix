@@ -18,6 +18,12 @@
   # niri compositor config
   xdg.configFile."niri/config.kdl".source = ./home/niri/config.kdl;
 
+  # niri autostart (random wallpaper from ~/Pictures/)
+  home.file.".config/niri/autostart.sh" = {
+    source = ./home/niri/autostart.sh;
+    executable = true;
+  };
+
   # waybar (status bar)
   xdg.configFile."waybar/config.jsonc".source = ./home/waybar/config.jsonc;
   xdg.configFile."waybar/style.css".source = ./home/waybar/style.css;

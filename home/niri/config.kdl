@@ -171,9 +171,8 @@ animations {
 spawn-at-startup "waybar"
 spawn-at-startup "xwayland-satellite"
 spawn-at-startup "mako"
-spawn-at-startup "swaybg -i ~/Pictures/wallpapers/rogue.jpg -m fill"
+spawn-at-startup "~/.config/niri/autostart.sh"
 spawn-at-startup "nm-applet"
-spawn-at-startup "wl-paste --watch cliphist store"
 
 // Hotkey overlay
 hotkey-overlay {
