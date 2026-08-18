@@ -91,19 +91,27 @@
     uv
     cargo
     rustc
+    clang
+    cmake
+    ghc
     texlive.combined.scheme-full
     typst
     zed-editor
 
     # LSP servers (auto-detected by Helix)
-    pyright            # Python
-    rust-analyzer      # Rust
-    tinymist           # Typst
-    texlab             # LaTeX
+    pyright                       # Python
+    rust-analyzer                 # Rust
+    clang-tools                   # C/C++ (clangd)
+    haskell-language-server       # Haskell
+    typescript-language-server    # TypeScript/JavaScript
+    tinymist                      # Typst
+    texlab                        # LaTeX
 
     # Formatters
     ruff               # Python (also linter)
     rustfmt            # Rust
+    ormolu             # Haskell
+    prettierd          # TypeScript/JavaScript
     typstyle           # Typst
     tex-fmt            # LaTeX
   ];

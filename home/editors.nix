@@ -57,6 +57,36 @@
           auto-format = true;
           formatter.command = lib.getExe pkgs.tex-fmt;
         }
+        {
+          name = "c";
+          auto-format = true;
+          formatter.command = "${pkgs.clang-tools}/bin/clang-format";
+        }
+        {
+          name = "cpp";
+          auto-format = true;
+          formatter.command = "${pkgs.clang-tools}/bin/clang-format";
+        }
+        {
+          name = "haskell";
+          auto-format = true;
+          formatter.command = lib.getExe pkgs.ormolu;
+        }
+        {
+          name = "typescript";
+          auto-format = true;
+          formatter.command = lib.getExe pkgs.prettierd;
+        }
+        {
+          name = "javascript";
+          auto-format = true;
+          formatter.command = lib.getExe pkgs.prettierd;
+        }
+        {
+          name = "tsx";
+          auto-format = true;
+          formatter.command = lib.getExe pkgs.prettierd;
+        }
       ];
     };
 
