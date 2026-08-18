@@ -24,6 +24,13 @@
     git
   ];
 
+  # Maple Mono NF CN as system default font
+  fonts.fontconfig.defaultFonts = {
+    monospace = [ "MapleMono NF CN" ];
+    sansSerif = [ "MapleMono NF CN" ];
+  };
+  fonts.packages = [ pkgs.maple-mono.NF-CN ];
+
   # Firefox browser
   programs.firefox.enable = true;
 

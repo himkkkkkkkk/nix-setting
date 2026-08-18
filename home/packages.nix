@@ -73,6 +73,7 @@
     wlogout
     nautilus
     nerd-fonts.jetbrains-mono
+    maple-mono.NF-CN
 
     # Coding agent & Node.js toolchain (from unstable channel)
     unstable.pi-coding-agent
