@@ -34,6 +34,10 @@
   # mako (notifications)
   xdg.configFile."mako/config".source = ./home/mako/config;
 
-  # fcitx5 Rime config — Xiaohe double pinyin (小鹤双拼)
+  # fcitx5 — Rime Xiaohe double pinyin (小鹤双拼)
+  xdg.configFile."fcitx5/profile" = {
+    source = ./home/fcitx5/profile;
+    force = true;  # fcitx5 auto-generates this; ours wins
+  };
   home.file.".local/share/fcitx5/rime/default.custom.yaml".source = ./home/fcitx5/rime/default.custom.yaml;
 }
