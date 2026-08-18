@@ -4,11 +4,17 @@ patch:
   schema_list:
     - schema: double_pinyin_flypy
 
+  # 默认使用简体中文 (simplification index 2 → 汉字)
+  "double_pinyin_flypy/switches/@2/reset": 1
+
+  # 默认使用英文字符/半角标点 (ascii_punct index 3 → ．，)
+  "double_pinyin_flypy/switches/@3/reset": 1
+
   # Schema switcher
   switcher:
     caption: "〔输入方案〕"
     hotkeys:
       - "Control+grave"
 
-  # Use simplified Chinese by default
+  # 候选词数量
   menu/page_size: 7
