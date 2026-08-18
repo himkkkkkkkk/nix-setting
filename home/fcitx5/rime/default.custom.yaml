@@ -1,0 +1,14 @@
+# Rime default config — Xiaohe double pinyin (小鹤双拼)
+patch:
+  # Enable only the Xiaohe double pinyin schema
+  schema_list:
+    - schema: double_pinyin_flypy
+
+  # Schema switcher
+  switcher:
+    caption: "〔输入方案〕"
+    hotkeys:
+      - "Control+grave"
+
+  # Use simplified Chinese by default
+  menu/page_size: 7
