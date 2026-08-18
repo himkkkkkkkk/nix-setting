@@ -93,6 +93,7 @@
     rustc
     texlive.combined.scheme-full
     typst
+    zed-editor
 
     # LSP servers (auto-detected by Helix)
     pyright            # Python
