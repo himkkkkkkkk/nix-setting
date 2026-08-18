@@ -4,12 +4,16 @@
   # WezTerm — GPU-accelerated terminal emulator
   programs.wezterm = {
     enable = true;
+
     settings = {
       font_size = 14;
-      font = {
-        family = "MapleMono NF CN";
-        harfbuzz_features = [ "calt=1" "clig=1" "liga=1" ];
-      };
     };
+
+    # extraConfig must return a table of settings to merge
+    extraConfig = ''
+      return {
+        font = wezterm.font("MapleMono NF CN"),
+      }
+    '';
   };
 }
