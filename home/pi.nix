@@ -1,10 +1,10 @@
 { lib, config, pkgs, ... }:
 
-{
-  # Pi coding agent — declarative configuration
-  # Settings are written as text (not symlinked) so pi can still update
-  # mutable fields like lastChangelogVersion at runtime.
-  home.file.".pi/agent/settings.json".text = builtins.toJSON {
+let
+  # Initial pi settings — written as a REAL writable file (activation),
+  # so pi can register plugins, update model/changelog at runtime.
+  # Only applied if the file is missing or is a read-only store symlink.
+  initialSettings = builtins.toJSON {
     defaultProvider = "deepseek";
     defaultModel = "deepseek-v4-pro";
     defaultThinkingLevel = "high";
@@ -17,14 +17,41 @@
     retry.enabled = true;
     retry.maxRetries = 3;
     warnings.anthropicExtraUsage = true;
-  };
 
-  # Theme — symlinked from the nix store (read-only is fine for themes)
+    # Re-register installed plugins (they were installed but couldn't
+    # be registered because settings.json was a read-only symlink)
+    packages = [
+      "git:github.com/DietrichGebert/ponytail"
+      "npm:@juicesharp/rpiv-todo"
+      "npm:pi-background-tasks"
+      "npm:pi-subagents"
+    ];
+  };
+in
+{
+  # Theme — read-only symlink is fine (static resource)
   home.file.".pi/agent/themes/kanagawa.json".source = ./pi/themes/kanagawa.json;
 
-  # Prompt templates — type /config, /coding, /beautify, /websearch in pi to expand
+  # Prompt templates — read-only symlinks are fine (static resources)
   home.file.".pi/agent/prompts/config.md".source = ./pi/prompts/config.md;
   home.file.".pi/agent/prompts/coding.md".source = ./pi/prompts/coding.md;
   home.file.".pi/agent/prompts/beautify.md".source = ./pi/prompts/beautify.md;
   home.file.".pi/agent/prompts/websearch.md".source = ./pi/prompts/websearch.md;
+
+  # settings.json must be a REAL writable file — pi modifies it at runtime
+  # (plugin registration, model selection, changelog version, etc.).
+  # A store symlink is read-only and silently breaks `pi install`.
+  home.activation.initPiSettings = lib.hm.dag.entryAfter [ "linkGeneration" ] ''
+    # Replace a read-only store symlink (from the old .text approach) or
+    # create the file on first run. Never clobber a real writable file.
+    if [ ! -e "$HOME/.pi/agent/settings.json" ] || [ -L "$HOME/.pi/agent/settings.json" ]; then
+      mkdir -p "$HOME/.pi/agent"
+      rm -f "$HOME/.pi/agent/settings.json"
+      cat > "$HOME/.pi/agent/settings.json" <<'EOF'
+${initialSettings}
+EOF
+      chmod 600 "$HOME/.pi/agent/settings.json"
+      echo "pi: wrote writable settings.json"
+    fi
+  '';
 }
