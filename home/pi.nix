@@ -38,6 +38,10 @@ in
   home.file.".pi/agent/prompts/beautify.md".source = ./pi/prompts/beautify.md;
   home.file.".pi/agent/prompts/websearch.md".source = ./pi/prompts/websearch.md;
 
+  # Custom models — pi only reads this (reloads on /model), symlink is fine.
+  # Adds DeepSeek's vision model not in pi's built-in list.
+  home.file.".pi/agent/models.json".source = ./pi/models.json;
+
   # settings.json must be a REAL writable file — pi modifies it at runtime
   # (plugin registration, model selection, changelog version, etc.).
   # A store symlink is read-only and silently breaks `pi install`.
