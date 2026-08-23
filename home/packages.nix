@@ -72,6 +72,7 @@
     flameshot
     wlogout
     nautilus
+    localsend
     nerd-fonts.jetbrains-mono
     maple-mono.NF-CN
 
