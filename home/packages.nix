@@ -73,6 +73,7 @@
     wlogout
     nautilus
     localsend
+    papers
     nerd-fonts.jetbrains-mono
     maple-mono.NF-CN
 
