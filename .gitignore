@@ -1,6 +1,18 @@
+# Nix
 result
+result-*
 
 # Secrets — never commit API tokens
 secrets.zsh
 *.secret
 *.token
+
+# Editor junk
+*~
+*.un~
+*.swp
+*.swo
+*.bak
+*.orig
+*.rej
+.DS_Store
