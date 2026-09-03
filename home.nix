@@ -34,6 +34,9 @@
   # mako (notifications)
   xdg.configFile."mako/config".source = ./home/mako/config;
 
+  # Zed snippets (Typst math)
+  xdg.configFile."zed/snippets/typst.json".source = ./home/zed/snippets/typst.json;
+
   # fcitx5 — Rime Xiaohe double pinyin (小鹤双拼)
   xdg.configFile."fcitx5/profile" = {
     source = ./home/fcitx5/profile;

@@ -5,10 +5,10 @@ patch:
     - schema: double_pinyin_flypy
 
   # 默认使用简体中文 (simplification index 2 → 汉字)
-  "double_pinyin_flypy/switches/@2/reset": 2
+  "double_pinyin_flypy/switches/@2/reset": 1
 
   # 默认使用英文字符/半角标点 (ascii_punct index 3 → ．，)
-  "double_pinyin_flypy/switches/@3/reset": 3
+  "double_pinyin_flypy/switches/@3/reset": 2
 
   # Schema switcher
   switcher:

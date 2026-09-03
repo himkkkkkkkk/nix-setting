@@ -1,0 +1,132 @@
+{
+  "上标 pw (superscript)": {
+    "prefix": "pw",
+    "body": ["^($1)"],
+    "description": "上标: x^($1)"
+  },
+  "下标 sub (subscript)": {
+    "prefix": "sub",
+    "body": ["_($1)"],
+    "description": "下标: x_($1)"
+  },
+  "平方 sq (square)": {
+    "prefix": "sq",
+    "body": ["^2"],
+    "description": "平方: x^2"
+  },
+  "立方 cb (cube)": {
+    "prefix": "cb",
+    "body": ["^3"],
+    "description": "立方: x^3"
+  },
+  "分数 frac (fraction)": {
+    "prefix": "frac",
+    "body": ["($1)/($2)"],
+    "description": "分数: (分子)/(分母)"
+  },
+  "根号 sqrt": {
+    "prefix": "sqrt",
+    "body": ["sqrt($1)"],
+    "description": "根号: sqrt($1)"
+  },
+  "圆括号 par (paren)": {
+    "prefix": "par",
+    "body": ["($1)"],
+    "description": "圆括号包裹"
+  },
+  "方括号 sbr (square bracket)": {
+    "prefix": "sbr",
+    "body": ["[$1]"],
+    "description": "方括号包裹"
+  },
+  "花括号 cbr (curly brace)": {
+    "prefix": "cbr",
+    "body": ["{$1}"],
+    "description": "花括号包裹"
+  },
+  "绝对值 abs": {
+    "prefix": "abs",
+    "body": ["abs($1)"],
+    "description": "绝对值"
+  },
+  "向量 vec (vector)": {
+    "prefix": "vec",
+    "body": ["arrow($1)"],
+    "description": "向量箭头"
+  },
+  "求和 sum": {
+    "prefix": "sum",
+    "body": ["sum_(i=$1)^$2 $3"],
+    "description": "求和符号"
+  },
+  "极限 lim (limit)": {
+    "prefix": "lim",
+    "body": ["lim_(x -> $1) $2"],
+    "description": "极限"
+  },
+  "积分 int (integral)": {
+    "prefix": "int",
+    "body": ["integral_($1)^($2) $3 dif $4"],
+    "description": "积分: integral_下^上 f dif x"
+  },
+  "阿尔法 alpha": {
+    "prefix": "alpha",
+    "body": ["alpha"],
+    "description": "α"
+  },
+  "贝塔 beta": {
+    "prefix": "beta",
+    "body": ["beta"],
+    "description": "β"
+  },
+  "伽马 gamma": {
+    "prefix": "gamma",
+    "body": ["gamma"],
+    "description": "γ"
+  },
+  "德尔塔 delta": {
+    "prefix": "delta",
+    "body": ["delta"],
+    "description": "δ"
+  },
+  "派 pi": {
+    "prefix": "pi",
+    "body": ["pi"],
+    "description": "π"
+  },
+  "西格玛 sigma": {
+    "prefix": "sigma",
+    "body": ["sigma"],
+    "description": "σ"
+  },
+  "欧米伽 omega": {
+    "prefix": "omega",
+    "body": ["omega"],
+    "description": "ω"
+  },
+  "小于等于 leq": {
+    "prefix": "leq",
+    "body": ["<= $1"],
+    "description": "≤"
+  },
+  "大于等于 geq": {
+    "prefix": "geq",
+    "body": [">= $1"],
+    "description": "≥"
+  },
+  "不等号 neq": {
+    "prefix": "neq",
+    "body": ["!= $1"],
+    "description": "≠"
+  },
+  "箭头 to (arrow)": {
+    "prefix": "to",
+    "body": ["-> $1"],
+    "description": "→"
+  },
+  "无穷 inf (infinity)": {
+    "prefix": "inf",
+    "body": ["oo"],
+    "description": "∞"
+  }
+}
