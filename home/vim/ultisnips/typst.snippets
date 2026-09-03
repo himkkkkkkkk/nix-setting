@@ -20,7 +20,7 @@ snippet cb "立方 cube" iA
 ^3
 endsnippet
 
-snippet frac "分数 fraction" iA
+snippet fr "分数 fraction" iA
 ($1)/($2)$0
 endsnippet
 
@@ -43,10 +43,6 @@ endsnippet
 
 snippet cbr "花括号" iA
 {$1}$0
-endsnippet
-
-snippet vec "向量 arrow" iA
-arrow($1)$0
 endsnippet
 
 # ── 求和 / 极限 / 积分 ──
@@ -95,22 +91,63 @@ snippet omega "ω" iA
 omega
 endsnippet
 
-snippet leq "≤" iA
-<= $1$0
-endsnippet
-
-snippet geq "≥" iA
->= $1$0
-endsnippet
-
-snippet neq "≠" iA
-!= $1$0
-endsnippet
-
-snippet to "箭头 →" iA
--> $1$0
-endsnippet
-
 snippet inf "无穷 ∞" iA
-oo
+infinity
+endsnippet
+
+# ═══ 前置词包裹（正则触发器 r）═══
+# 用法: 输入 E bb <Tab> → bb(E)  （把空格前的词包进函数）
+# 说明: \w+ 匹配操作数, 触发后整个匹配被删除, python 输出函数调用
+
+snippet '(\w+) bb' "黑板体 blackboard: E bb → bb(E)" ir
+bb(`!p snip.rv = match.group(1)`)$0
+endsnippet
+
+snippet '(\w+) rm' "正体 roman: x rm → rm(x)" ir
+rm(`!p snip.rv = match.group(1)`)$0
+endsnippet
+
+snippet '(\w+) bf' "粗体 bold: v bf → bold(v)" ir
+bold(`!p snip.rv = match.group(1)`)$0
+endsnippet
+
+snippet '(\w+) it' "斜体 italic: x it → italic(x)" ir
+italic(`!p snip.rv = match.group(1)`)$0
+endsnippet
+
+snippet '(\w+) cal' "花体 calligraphic: A cal → cal(A)" ir
+cal(`!p snip.rv = match.group(1)`)$0
+endsnippet
+
+snippet '(\w+) frak' "哥特体 fraktur: a frak → frak(a)" ir
+frak(`!p snip.rv = match.group(1)`)$0
+endsnippet
+
+snippet '(\w+) mono' "等宽 mono: x mono → mono(x)" ir
+mono(`!p snip.rv = match.group(1)`)$0
+endsnippet
+
+snippet '(\w+) sans' "无衬线 sans: x sans → sans(x)" ir
+sans(`!p snip.rv = match.group(1)`)$0
+endsnippet
+
+# ── 重音/箭头 强调符（同样包前词）──
+snippet '(\w+) hat' "帽子 hat: x hat → hat(x)" ir
+hat(`!p snip.rv = match.group(1)`)$0
+endsnippet
+
+snippet '(\w+) bar' "上横线 bar: x bar → bar(x)" ir
+bar(`!p snip.rv = match.group(1)`)$0
+endsnippet
+
+snippet '(\w+) til' "波浪 tilde: x til → tilde(x)" ir
+tilde(`!p snip.rv = match.group(1)`)$0
+endsnippet
+
+snippet '(\w+) dot' "点 dot: x dot → dot(x)" ir
+dot(`!p snip.rv = match.group(1)`)$0
+endsnippet
+
+snippet '(\w+) vec' "向量箭头 vec: x vec → vec(x)" ir
+vec(`!p snip.rv = match.group(1)`)$0
 endsnippet
