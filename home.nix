@@ -9,6 +9,7 @@
     ./home/dev.nix
     ./home/display.nix
     ./home/pi.nix
+    ./home/vim.nix
   ];
 
   home.username = "Kazusa";

@@ -1,0 +1,116 @@
+# UltiSnips snippets — Typst 数学速记 (Gilles Castel style)
+# 用法: 输入 x pw <Tab>  →  x^($1)  光标停在 $1 等输入
+# 标志: i = 词内展开(可后缀), A = 自动触发(也可用 Tab 手动展开)
+# 需要 vim 支持 +python3
+
+# ── 后缀运算符 (在已输入的字母后立即输入触发词) ──
+snippet pw "上标 superscript" iA
+^($1)$0
+endsnippet
+
+snippet sub "下标 subscript" iA
+_($1)$0
+endsnippet
+
+snippet sq "平方 square" iA
+^2
+endsnippet
+
+snippet cb "立方 cube" iA
+^3
+endsnippet
+
+snippet frac "分数 fraction" iA
+($1)/($2)$0
+endsnippet
+
+snippet sqrt "根号 square root" iA
+sqrt($1)$0
+endsnippet
+
+snippet abs "绝对值" iA
+abs($1)$0
+endsnippet
+
+# ── 包裹符 ──
+snippet par "圆括号" iA
+($1)$0
+endsnippet
+
+snippet sbr "方括号" iA
+[$1]$0
+endsnippet
+
+snippet cbr "花括号" iA
+{$1}$0
+endsnippet
+
+snippet vec "向量 arrow" iA
+arrow($1)$0
+endsnippet
+
+# ── 求和 / 极限 / 积分 ──
+snippet sum "求和" iA
+sum_(i=$1)^($2) $3$0
+endsnippet
+
+snippet lim "极限" iA
+lim_(x -> $1) $2$0
+endsnippet
+
+snippet int "积分" iA
+integral_($1)^($2) $3 dif $4$0
+endsnippet
+
+# ── 常用记号 ──
+snippet alpha "α" iA
+alpha
+endsnippet
+
+snippet beta "β" iA
+beta
+endsnippet
+
+snippet gamma "γ" iA
+gamma
+endsnippet
+
+snippet delta "δ" iA
+delta
+endsnippet
+
+snippet theta "θ" iA
+theta
+endsnippet
+
+snippet pi "π" iA
+pi
+endsnippet
+
+snippet sigma "σ" iA
+sigma
+endsnippet
+
+snippet omega "ω" iA
+omega
+endsnippet
+
+snippet leq "≤" iA
+<= $1$0
+endsnippet
+
+snippet geq "≥" iA
+>= $1$0
+endsnippet
+
+snippet neq "≠" iA
+!= $1$0
+endsnippet
+
+snippet to "箭头 →" iA
+-> $1$0
+endsnippet
+
+snippet inf "无穷 ∞" iA
+oo
+endsnippet
