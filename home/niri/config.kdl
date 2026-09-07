@@ -110,10 +110,9 @@ window-rule {
 }
 
 window-rule {
-    match app-id=r#"^org\.wezfurlong\.wezterm$"#
-    opacity 0.9
+    match app-id="kitty"
+    opacity 0.92
     background-effect { blur true; }
-    default-column-width {}
 }
 
 window-rule {
@@ -182,7 +181,7 @@ hotkey-overlay {
 // Keybindings (Mod = Super)
 binds {
     // Terminal & apps
-    Mod+T { spawn "wezterm"; }
+    Mod+T { spawn "kitty"; }
     Mod+Space { spawn "fuzzel"; }
     Mod+B { spawn "firefox"; }
     Mod+E { spawn "nautilus"; }
