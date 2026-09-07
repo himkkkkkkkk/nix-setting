@@ -15,6 +15,11 @@
       cursor_blink_interval 0
       shell_integration enabled
 
+      # ── 光标轨迹动画 (cursor trail) ──
+      cursor_trail 0.6
+      cursor_trail_decay 0.1 0.35
+      cursor_trail_start_threshold 2
+
       # 主题 (Catppuccin Mocha 底色)
       background_opacity 0.95
       background #1e1e2e
