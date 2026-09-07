@@ -16,7 +16,7 @@
       shell_integration enabled
 
       # ── 光标轨迹动画 (cursor trail) ──
-      cursor_trail 0.6
+            cursor_trail 1
       cursor_trail_decay 0.1 0.35
       cursor_trail_start_threshold 2
 
