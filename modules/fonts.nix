@@ -58,5 +58,5 @@ let
 in
 {
   # Custom fonts not in nixpkgs
-  fonts.packages = [ p052 wenyuan texgyre-math ];
+  fonts.packages = [ pkgs.inter p052 wenyuan texgyre-math ];
 }
