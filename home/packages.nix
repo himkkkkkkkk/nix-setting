@@ -76,6 +76,7 @@
     papers
     nerd-fonts.jetbrains-mono
     maple-mono.NF-CN
+    ibm-plex
 
     # Coding agent & Node.js toolchain (from unstable channel)
     unstable.pi-coding-agent
