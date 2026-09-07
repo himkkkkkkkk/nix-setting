@@ -13,6 +13,8 @@
       fcitx-vim       # 中文输入法自动切换 (fcitx)
       wildfire-vim    # 快速选择相邻文本
       vim-surround    # 成对符号包裹/删除/替换
+      asyncomplete-vim # LSP 自动补全框架
+      asyncomplete-lsp-vim
     ];
 
     settings = {
@@ -140,6 +142,22 @@
       if executable('fcitx5-remote')
         let g:fcitx5_remote = 'fcitx5-remote'
       endif
+
+      " ═══ asyncomplete — LSP 自动补全 ═══
+      " 输入时自动弹出补全菜单, Ctrl-N/Ctrl-P 或 ↑/↓ 选择, Enter 确认
+      set completeopt=menuone,noinsert,noselect
+      let g:asyncomplete_auto_popup = 1
+      let g:asyncomplete_auto_completeopt = 1
+      imap <C-Space> <Plug>(asyncomplete_force_refresh)
+      " 注册 LSP 补全源 (跟随 vim-lsp)
+      call asyncomplete#register_source(asyncomplete#sources#lsp#get_source_options({
+            \ 'name': 'lsp',
+            \ 'whitelist': ['*'],
+            \ 'completor': function('asyncomplete#sources#lsp#completor'),
+            \ }))
+      " Tab 与 UltiSnips 共存: 有补全菜单时 Tab 选择, 无菜单时 Tab 展开 snippet
+      inoremap <expr> <Tab> pumvisible() ? "\<C-n>" : "\<Tab>"
+      inoremap <expr> <S-Tab> pumvisible() ? "\<C-p>" : "\<C-d>"
     '';
   };
 
