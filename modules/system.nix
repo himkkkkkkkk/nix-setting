@@ -22,7 +22,11 @@
     vim
     firefox
     git
+    flatpak
   ];
+
+  # Flatpak service
+  services.flatpak.enable = true;
 
   # Maple Mono NF CN as system default font
   fonts.fontconfig.defaultFonts = {

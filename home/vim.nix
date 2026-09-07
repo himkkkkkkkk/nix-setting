@@ -9,6 +9,10 @@
       ultisnips       # Gilles Castel 式 snippet (iA 词内展开)
       vim-lsp         # LSP client
       vim-polyglot    # 语法高亮 + 语言检测
+      vim-visual-multi # 多光标 (Ctrl-N)
+      fcitx-vim       # 中文输入法自动切换 (fcitx)
+      wildfire-vim    # 快速选择相邻文本
+      vim-surround    # 成对符号包裹/删除/替换
     ];
 
     settings = {
@@ -113,6 +117,29 @@
               \ 'cmd': {server_info->['haskell-language-server', '--lsp']},
               \ 'allowlist': ['haskell'],
               \ })
+      endif
+
+      " ═══ vim-visual-multi — 多光标 ═══
+      " Ctrl-N 选中当前词并添加下一光标, 默认按键已可用
+      let g:VM_show_matches = 0
+      let g:VM_maps = {}
+
+      " ═══ vim-surround — 成对符号 ═══
+      " 用法: ys+动作+符号  包裹; cs旧新 替换; ds+符号 删除
+      " 例如: ys iw "  → 给当前词加双引号
+
+      " ═══ vim-wildfire — 快速选中相邻文本 ═══
+      " 按 <Enter> 循环扩展选区 (从内到外)
+      nmap <CR> <Plug>(wildfire-fuel)
+      vmap <CR> <Plug>(wildfire-water)
+      let g:wildfire_fuel_map = '<CR>'
+      let g:wildfire_water_map = '<CR>'
+
+      " ═══ fcitx.vim — 中英文输入自动切换 ═══
+      " 退出 insert 模式时自动切英文, 进入时恢复中文状态
+      if executable('fcitx5-remote')
+        let g:fcitx5_remote = 'fcitx5-remote'
+        let g:fcitx5_auto_switch = 1
       endif
     '';
   };
