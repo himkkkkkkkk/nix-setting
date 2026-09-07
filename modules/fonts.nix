@@ -39,8 +39,24 @@ let
       runHook postInstall
     '';
   };
+
+  # TeX Gyre Math fonts (Pagella/Termes/Bonum/Schola/DejaVu) — from CTAN
+  texgyre-math = pkgs.stdenv.mkDerivation {
+    pname = "texgyre-math-fonts";
+    version = "1.2";
+    src = pkgs.fetchzip {
+      url = "https://mirrors.ctan.org/fonts/tex-gyre-math.zip";
+      hash = "sha256-Nz5H+oI78aZF7b93JTH7n/QR0mohXaslMFRjVoC7YQc=";
+    };
+    installPhase = ''
+      runHook preInstall
+      mkdir -p $out/share/fonts/opentype
+      cp opentype/texgyre*-math.otf $out/share/fonts/opentype/
+      runHook postInstall
+    '';
+  };
 in
 {
   # Custom fonts not in nixpkgs
-  fonts.packages = [ p052 wenyuan ];
+  fonts.packages = [ p052 wenyuan texgyre-math ];
 }
