@@ -144,17 +144,11 @@
       endif
 
       " ═══ asyncomplete — LSP 自动补全 ═══
-      " 输入时自动弹出补全菜单, Ctrl-N/Ctrl-P 或 ↑/↓ 选择, Enter 确认
+      " asyncomplete-lsp 插件会在 lsp_server_init 事件时自动注册补全源
       set completeopt=menuone,noinsert,noselect
       let g:asyncomplete_auto_popup = 1
       let g:asyncomplete_auto_completeopt = 1
       imap <C-Space> <Plug>(asyncomplete_force_refresh)
-      " 注册 LSP 补全源 (跟随 vim-lsp)
-      call asyncomplete#register_source(asyncomplete#sources#lsp#get_source_options({
-            \ 'name': 'lsp',
-            \ 'whitelist': ['*'],
-            \ 'completor': function('asyncomplete#sources#lsp#completor'),
-            \ }))
       " Tab 与 UltiSnips 共存: 有补全菜单时 Tab 选择, 无菜单时 Tab 展开 snippet
       inoremap <expr> <Tab> pumvisible() ? "\<C-n>" : "\<Tab>"
       inoremap <expr> <S-Tab> pumvisible() ? "\<C-p>" : "\<C-d>"
