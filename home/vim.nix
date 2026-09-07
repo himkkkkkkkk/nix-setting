@@ -129,17 +129,16 @@
       " 例如: ys iw "  → 给当前词加双引号
 
       " ═══ vim-wildfire — 快速选中相邻文本 ═══
-      " 按 <Enter> 循环扩展选区 (从内到外)
-      nmap <CR> <Plug>(wildfire-fuel)
-      vmap <CR> <Plug>(wildfire-water)
-      let g:wildfire_fuel_map = '<CR>'
-      let g:wildfire_water_map = '<CR>'
+      " 默认: 普通模式按 <Enter> 从内向外扩展选区
+      "      visual 模式按 <BS> 收缩, <Enter> 继续扩展
+      " 需要时自定义:
+      " nmap <SPACE> <Plug>(wildfire-fuel)
+      " vmap <SPACE> <Plug>(wildfire-water)
 
       " ═══ fcitx.vim — 中英文输入自动切换 ═══
-      " 退出 insert 模式时自动切英文, 进入时恢复中文状态
+      " 退出 insert 模式自动切英文, 进入恢复中文
       if executable('fcitx5-remote')
         let g:fcitx5_remote = 'fcitx5-remote'
-        let g:fcitx5_auto_switch = 1
       endif
     '';
   };
