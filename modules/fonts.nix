@@ -46,7 +46,7 @@ let
     version = "1.2";
     src = pkgs.fetchzip {
       url = "https://mirrors.ctan.org/fonts/tex-gyre-math.zip";
-      hash = "sha256-Nz5H+oI78aZF7b93JTH7n/QR0mohXaslMFRjVoC7YQc=";
+      hash = "sha256-Nyy6T5i+mtIlao44r7/cmKiYOXZ6FRUZSVGjV2+ldVM=";
     };
     installPhase = ''
       runHook preInstall
