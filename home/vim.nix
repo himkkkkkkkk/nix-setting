@@ -122,12 +122,12 @@
       autocmd VimEnter * ++once call s:register_lsp()
 
       " ═══ asyncomplete — LSP 自动补全 ═══
+      " 注意: 不要映射 Tab — 它与 UltiSnips 的展开/跳转冲突.
+      " 补全菜单用 Ctrl-N/Ctrl-P 选择, Enter/<C-y> 确认
       set completeopt=menuone,noinsert,noselect
       let g:asyncomplete_auto_popup = 1
       let g:asyncomplete_auto_completeopt = 1
       imap <C-Space> <Plug>(asyncomplete_force_refresh)
-      inoremap <expr> <Tab> pumvisible() ? "\<C-n>" : "\<Tab>"
-      inoremap <expr> <S-Tab> pumvisible() ? "\<C-p>" : "\<C-d>"
 
       " ═══ vim-visual-multi — 多光标 ═══
       let g:VM_show_matches = 0
