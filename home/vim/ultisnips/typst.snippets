@@ -151,3 +151,9 @@ endsnippet
 snippet '(\w+) vec' "向量箭头 vec: x vec → vec(x)" ir
 vec(`!p snip.rv = match.group(1)`)$0
 endsnippet
+
+# ═══ 数学定界符 $...$ ═══
+# $$ <Tab> → $光标在此$   (第1 stop 在中间) → 输入内容后 Tab → 跳到结尾 $ 后
+snippet $$ "行内数学 $...$: $$+Tab 光标中间, 再 Tab 到 $ 后" i
+$${1}$${0}
+endsnippet
