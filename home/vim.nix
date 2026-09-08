@@ -37,16 +37,18 @@
       set clipboard=unnamedplus
       set scrolloff=4
 
-      " ═══ UltiSnips — Gilles Castel 风格 (iA 词内自动展开) ═══
+      " ═══ UltiSnips — Gilles Castel 风格 ═══
       let g:UltiSnipsExpandTrigger="<Tab>"
       let g:UltiSnipsJumpForwardTrigger="<Tab>"
       let g:UltiSnipsJumpBackwardTrigger="<S-Tab>"
       let g:UltiSnipsSnippetDirectories=["UltiSnips"]
 
-      " .typ 文件识别为 typst，从而加载 typst.snippets
+      " .typ 识别为 typst (加载 typst.snippets + tinymist LSP)
       au BufNewFile,BufRead *.typ setfiletype typst
 
-      " ═══ vim-lsp — 常用 LSP ═══
+      " ═══ vim-lsp ═══
+      " 注意: 定制 vim 的插件(pack/start)在 vimrc 之后才加载,
+      " 所以 lsp# 函数只能在 VimEnter 之后调用, 否则 E117.
       function! s:on_lsp_buffer_enabled() abort
         setlocal omnifunc=lsp#complete
         setlocal signcolumn=yes
@@ -64,94 +66,80 @@
         autocmd User lsp_buffer_enabled call s:on_lsp_buffer_enabled()
       augroup END
 
-      " Python
-      if executable('pyright-langserver')
-        call lsp#register_server({
-              \ 'name': 'pyright',
-              \ 'cmd': {server_info->['pyright-langserver', '--stdio']},
-              \ 'allowlist': ['python'],
-              \ })
-      endif
-      " Rust
-      if executable('rust-analyzer')
-        call lsp#register_server({
-              \ 'name': 'rust-analyzer',
-              \ 'cmd': {server_info->['rust-analyzer']},
-              \ 'allowlist': ['rust'],
-              \ })
-      endif
-      " C/C++
-      if executable('clangd')
-        call lsp#register_server({
-              \ 'name': 'clangd',
-              \ 'cmd': {server_info->['clangd']},
-              \ 'allowlist': ['c', 'cpp'],
-              \ })
-      endif
-      " TypeScript / JavaScript
-      if executable('typescript-language-server')
-        call lsp#register_server({
-              \ 'name': 'typescript-language-server',
-              \ 'cmd': {server_info->['typescript-language-server', '--stdio']},
-              \ 'allowlist': ['javascript', 'typescript', 'typescriptreact'],
-              \ })
-      endif
-      " Typst
-      if executable('tinymist')
-        call lsp#register_server({
-              \ 'name': 'tinymist',
-              \ 'cmd': {server_info->['tinymist']},
-              \ 'allowlist': ['typst'],
-              \ })
-      endif
-      " LaTeX
-      if executable('texlab')
-        call lsp#register_server({
-              \ 'name': 'texlab',
-              \ 'cmd': {server_info->['texlab']},
-              \ 'allowlist': ['tex'],
-              \ })
-      endif
-      " Haskell
-      if executable('haskell-language-server')
-        call lsp#register_server({
-              \ 'name': 'haskell-language-server',
-              \ 'cmd': {server_info->['haskell-language-server', '--lsp']},
-              \ 'allowlist': ['haskell'],
-              \ })
-      endif
+      function! s:register_lsp() abort
+        if executable('pyright-langserver')
+          call lsp#register_server({
+                \ 'name': 'pyright',
+                \ 'cmd': {server_info->['pyright-langserver', '--stdio']},
+                \ 'allowlist': ['python'],
+                \ })
+        endif
+        if executable('rust-analyzer')
+          call lsp#register_server({
+                \ 'name': 'rust-analyzer',
+                \ 'cmd': {server_info->['rust-analyzer']},
+                \ 'allowlist': ['rust'],
+                \ })
+        endif
+        if executable('clangd')
+          call lsp#register_server({
+                \ 'name': 'clangd',
+                \ 'cmd': {server_info->['clangd']},
+                \ 'allowlist': ['c', 'cpp'],
+                \ })
+        endif
+        if executable('typescript-language-server')
+          call lsp#register_server({
+                \ 'name': 'typescript-language-server',
+                \ 'cmd': {server_info->['typescript-language-server', '--stdio']},
+                \ 'allowlist': ['javascript', 'typescript', 'typescriptreact'],
+                \ })
+        endif
+        if executable('tinymist')
+          call lsp#register_server({
+                \ 'name': 'tinymist',
+                \ 'cmd': {server_info->['tinymist']},
+                \ 'allowlist': ['typst'],
+                \ })
+        endif
+        if executable('texlab')
+          call lsp#register_server({
+                \ 'name': 'texlab',
+                \ 'cmd': {server_info->['texlab']},
+                \ 'allowlist': ['tex'],
+                \ })
+        endif
+        if executable('haskell-language-server')
+          call lsp#register_server({
+                \ 'name': 'haskell-language-server',
+                \ 'cmd': {server_info->['haskell-language-server', '--lsp']},
+                \ 'allowlist': ['haskell'],
+                \ })
+        endif
+      endfunction
 
-      " ═══ vim-visual-multi — 多光标 ═══
-      " Ctrl-N 选中当前词并添加下一光标, 默认按键已可用
-      let g:VM_show_matches = 0
-      let g:VM_maps = {}
-
-      " ═══ vim-surround — 成对符号 ═══
-      " 用法: ys+动作+符号  包裹; cs旧新 替换; ds+符号 删除
-      " 例如: ys iw "  → 给当前词加双引号
-
-      " ═══ vim-wildfire — 快速选中相邻文本 ═══
-      " 默认: 普通模式按 <Enter> 从内向外扩展选区
-      "      visual 模式按 <BS> 收缩, <Enter> 继续扩展
-      " 需要时自定义:
-      " nmap <SPACE> <Plug>(wildfire-fuel)
-      " vmap <SPACE> <Plug>(wildfire-water)
-
-      " ═══ fcitx.vim — 中英文输入自动切换 ═══
-      " 退出 insert 模式自动切英文, 进入恢复中文
-      if executable('fcitx5-remote')
-        let g:fcitx5_remote = 'fcitx5-remote'
-      endif
+      " 插件加载完成后注册所有 LSP (VimEnter 时 pack 已就绪)
+      autocmd VimEnter * ++once call s:register_lsp()
 
       " ═══ asyncomplete — LSP 自动补全 ═══
-      " asyncomplete-lsp 插件会在 lsp_server_init 事件时自动注册补全源
       set completeopt=menuone,noinsert,noselect
       let g:asyncomplete_auto_popup = 1
       let g:asyncomplete_auto_completeopt = 1
       imap <C-Space> <Plug>(asyncomplete_force_refresh)
-      " Tab 与 UltiSnips 共存: 有补全菜单时 Tab 选择, 无菜单时 Tab 展开 snippet
       inoremap <expr> <Tab> pumvisible() ? "\<C-n>" : "\<Tab>"
       inoremap <expr> <S-Tab> pumvisible() ? "\<C-p>" : "\<C-d>"
+
+      " ═══ vim-visual-multi — 多光标 ═══
+      let g:VM_show_matches = 0
+
+      " ═══ vim-surround — ys/cs/ds 成对符号 ═══
+
+      " ═══ vim-wildfire — 默认 Enter 扩展 / BS 收缩 ═══
+
+      " ═══ fcitx.vim — insert 退出自动切英文 ═══
+      if executable('fcitx5-remote')
+        let g:fcitx5_remote = 'fcitx5-remote'
+      endif
     '';
   };
 
