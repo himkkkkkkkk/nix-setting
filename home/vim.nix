@@ -66,7 +66,7 @@
 
       " Python
       if executable('pyright-langserver')
-        au User lsp_buffer_enabled call lsp#register_server({
+        call lsp#register_server({
               \ 'name': 'pyright',
               \ 'cmd': {server_info->['pyright-langserver', '--stdio']},
               \ 'allowlist': ['python'],
@@ -74,7 +74,7 @@
       endif
       " Rust
       if executable('rust-analyzer')
-        au User lsp_buffer_enabled call lsp#register_server({
+        call lsp#register_server({
               \ 'name': 'rust-analyzer',
               \ 'cmd': {server_info->['rust-analyzer']},
               \ 'allowlist': ['rust'],
@@ -82,7 +82,7 @@
       endif
       " C/C++
       if executable('clangd')
-        au User lsp_buffer_enabled call lsp#register_server({
+        call lsp#register_server({
               \ 'name': 'clangd',
               \ 'cmd': {server_info->['clangd']},
               \ 'allowlist': ['c', 'cpp'],
@@ -90,7 +90,7 @@
       endif
       " TypeScript / JavaScript
       if executable('typescript-language-server')
-        au User lsp_buffer_enabled call lsp#register_server({
+        call lsp#register_server({
               \ 'name': 'typescript-language-server',
               \ 'cmd': {server_info->['typescript-language-server', '--stdio']},
               \ 'allowlist': ['javascript', 'typescript', 'typescriptreact'],
@@ -98,7 +98,7 @@
       endif
       " Typst
       if executable('tinymist')
-        au User lsp_buffer_enabled call lsp#register_server({
+        call lsp#register_server({
               \ 'name': 'tinymist',
               \ 'cmd': {server_info->['tinymist']},
               \ 'allowlist': ['typst'],
@@ -106,7 +106,7 @@
       endif
       " LaTeX
       if executable('texlab')
-        au User lsp_buffer_enabled call lsp#register_server({
+        call lsp#register_server({
               \ 'name': 'texlab',
               \ 'cmd': {server_info->['texlab']},
               \ 'allowlist': ['tex'],
@@ -114,7 +114,7 @@
       endif
       " Haskell
       if executable('haskell-language-server')
-        au User lsp_buffer_enabled call lsp#register_server({
+        call lsp#register_server({
               \ 'name': 'haskell-language-server',
               \ 'cmd': {server_info->['haskell-language-server', '--lsp']},
               \ 'allowlist': ['haskell'],
