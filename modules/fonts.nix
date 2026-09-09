@@ -55,8 +55,44 @@ let
       runHook postInstall
     '';
   };
+
+  # Linux Libertine — nixpkgs 的家族名是 "Linux Libertine O",
+  # 但 ilm 模板要精确 "Linux Libertine" (Typst 不走 fontconfig 别名),
+  # 所以用 fonttools 重命名家族为 "Linux Libertine".
+  libertine = pkgs.stdenv.mkDerivation {
+    pname = "linux-libertine-exact";
+    version = "5.3.0";
+    src = pkgs.libertine;
+    nativeBuildInputs = [ pkgs.python3Packages.fonttools ];
+    installPhase = ''
+      runHook preInstall
+      mkdir -p $out/share/fonts/opentype
+      for f in $src/share/fonts/opentype/public/LinLibertine*.otf; do
+        python3 - "$f" "$out/share/fonts/opentype/$(basename "$f")" <<'PY'
+import sys
+from fontTools.ttLib import TTFont
+src, dst = sys.argv[1], sys.argv[2]
+f = TTFont(src)
+for rec in f["name"].names:
+    if rec.nameID in (1, 16):
+        s = rec.toUnicode()
+        if s.startswith("Linux Libertine O"):
+            rec.string = ("Linux Libertine" + s[len("Linux Libertine O"):]).encode(rec.getEncoding())
+f.save(dst)
+PY
+      done
+      runHook postInstall
+    '';
+  };
 in
 {
   # Custom fonts not in nixpkgs
-  fonts.packages = [ pkgs.inter p052 wenyuan texgyre-math ];
+  fonts.packages = [
+    pkgs.inter
+    # ilm 模板所需: Linux Libertine / Iosevka / Fira Mono
+    libertine
+    pkgs.iosevka
+    pkgs.fira-mono
+    p052 wenyuan texgyre-math
+  ];
 }
