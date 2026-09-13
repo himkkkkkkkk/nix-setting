@@ -10,10 +10,18 @@ let
   };
 
   # jskherman 的 UltiSnips typst snippets (pinned commit)
-  typst-snippets = pkgs.fetchurl {
-    url = "https://raw.githubusercontent.com/jskherman/dotfiles-v1/4d6d95a249d68c7ebc4b104375b04c53a42e9987/nvim/UltiSnips/typst.snippets";
-    hash = "sha256-k1xpt/o3Gl03lsoou1XABTSYAQfYddtNL05Ry0nP3Ik=";
-  };
+  # 该文件的 math() helper 调用 typst#in_mode(), 而 autoload 风格函数名
+  # 无法在 vimrc 定义 (E746), typst-vim 也只在 autoload/typst.vim 提供别的函数,
+  # 若我们另建同名 autoload 文件会遮蔽 typst-vim 的功能。
+  # 故在构建时把依赖名改为普通函数 TypstInMath (vimrc 中定义)。
+  typst-snippets = pkgs.runCommand "typst-ultisnips-snippets" { } ''
+    mkdir -p $out
+    sed 's/typst#in_mode/TypstInMath/g' \
+      ${pkgs.fetchurl {
+        url = "https://raw.githubusercontent.com/jskherman/dotfiles-v1/4d6d95a249d68c7ebc4b104375b04c53a42e9987/nvim/UltiSnips/typst.snippets";
+        hash = "sha256-k1xpt/o3Gl03lsoou1XABTSYAQfYddtNL05Ry0nP3Ik=";
+      }} > $out/typst.snippets
+  '';
 in
 {
   programs.vim = {
@@ -60,23 +68,20 @@ in
       endtry
 
       " ═══════════════════════════════════════════
-      "  UltiSnips (typst snippets: jskherman)
+      "  UltiSnips — typst snippets (jskherman)
       " ═══════════════════════════════════════════
       let g:UltiSnipsExpandTrigger="<Tab>"
       let g:UltiSnipsJumpForwardTrigger="<Tab>"
       let g:UltiSnipsJumpBackwardTrigger="<S-Tab>"
       let g:UltiSnipsSnippetDirectories=["UltiSnips"]
 
-      " jskherman 的 math() 依赖 typst#in_mode(); typst-vim 只提供了
-      " typst#in_markup, 所以这里自行实现: 判断光标是否在 $...$ 数学模式内
-      function! typst#in_mode(mode) abort
+      " jskherman snippets 的 math() helper 需要此函数:
+      " 判断光标是否位于 $...$ 数学模式内 (普通函数名, 避免 E746)
+      function! TypstInMath(mode) abort
         let l:line = getline('.')
-        let l:col = col('.') - 1
-        let l:before = strpart(l:line, 0, l:col)
-        " 去掉转义的 \$
-        let l:clean = substitute(l:before, '\\\$', '', 'g')
-        let l:count = len(split(l:clean, '\$', 1)) - 1
-        return (l:count % 2) == 1
+        let l:before = strpart(l:line, 0, col('.') - 1)
+        let l:clean = substitute(l:before, "\\\$", "", "g")
+        return (len(split(l:clean, "$", 1)) - 1) % 2 == 1
       endfunction
     '';
   };
@@ -88,5 +93,5 @@ in
   };
 
   # jskherman 的 typst snippets → ~/.vim/UltiSnips/typst.snippets
-  home.file.".vim/UltiSnips/typst.snippets".source = typst-snippets;
+  home.file.".vim/UltiSnips/typst.snippets".source = "${typst-snippets}/typst.snippets";
 }
