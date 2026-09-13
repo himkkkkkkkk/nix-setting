@@ -1,19 +1,44 @@
 { config, lib, pkgs, ... }:
 
+let
+  # amix/vimrc — The Ultimate vimrc (pinned commit)
+  amix = pkgs.fetchFromGitHub {
+    owner = "amix";
+    repo = "vimrc";
+    rev = "46294d589d15d2e7308cf76c58f2df49bbec31e8";
+    hash = "sha256-g1appWgZlE27Rm8gorGp9B1c6UvGhg1bESgHk8umJ8g=";
+  };
+in
 {
   programs.vim = {
     enable = true;
-    # vim-full (default) — includes +python3 required by UltiSnips
 
     plugins = with pkgs.vimPlugins; [
-      ultisnips       # Gilles Castel 式 snippet (iA 词内展开)
-      vim-lsp         # LSP client
-      vim-polyglot    # 语法高亮 + 语言检测
-      vim-visual-multi # 多光标 (Ctrl-N)
-      fcitx-vim       # 中文输入法自动切换 (fcitx)
-      wildfire-vim    # 快速选择相邻文本
-      vim-surround    # 成对符号包裹/删除/替换
-      asyncomplete-vim # LSP 自动补全框架
+      # ── amix sources_non_forked 的 nixpkgs 对应 ──
+      nerdtree
+      ctrlp-vim
+      lightline-vim
+      gruvbox
+      vim-airline
+      vim-fugitive
+      vim-easymotion
+      nerdcommenter
+      auto-pairs
+      tabular
+      vim-gitgutter
+      ale
+      editorconfig-vim
+      rust-vim
+      vim-surround
+
+      # ── 保留: LSP / 补全 / snippet 栈 ──
+      ultisnips
+      vim-lsp
+      vim-polyglot
+      vim-visual-multi
+      fcitx-vim
+      wildfire-vim
+      asyncomplete-vim
       asyncomplete-lsp-vim
     ];
 
@@ -30,25 +55,37 @@
     };
 
     extraConfig = ''
-      syntax on
-      filetype plugin indent on
-      set termguicolors
-      set signcolumn=yes
-      set clipboard=unnamedplus
-      set scrolloff=4
+      " ═══════════════════════════════════════════
+      "  amix / The Ultimate vimrc  (基础配置)
+      "  ~/.vim_runtime 由 home-manager 部署
+      " ═══════════════════════════════════════════
+      set runtimepath+=~/.vim_runtime
 
-      " ═══ UltiSnips — Gilles Castel 风格 ═══
+      source ~/.vim_runtime/vimrcs/basic.vim
+      source ~/.vim_runtime/vimrcs/filetypes.vim
+      " 插件配置: 用 amix 的 plugins_config, 出错不中断 (插件由 nix 提供)
+      try
+        source ~/.vim_runtime/vimrcs/plugins_config.vim
+      catch
+      endtry
+      try
+        source ~/.vim_runtime/vimrcs/extended.vim
+      catch
+      endtry
+
+      " ═══════════════════════════════════════════
+      "  以下为本地扩展 (snippet / LSP / 多光标)
+      " ═══════════════════════════════════════════
+
+      " ── UltiSnips ──
       let g:UltiSnipsExpandTrigger="<Tab>"
       let g:UltiSnipsJumpForwardTrigger="<Tab>"
       let g:UltiSnipsJumpBackwardTrigger="<S-Tab>"
       let g:UltiSnipsSnippetDirectories=["UltiSnips"]
 
-      " .typ 识别为 typst (加载 typst.snippets + tinymist LSP)
       au BufNewFile,BufRead *.typ setfiletype typst
 
-      " ═══ vim-lsp ═══
-      " 注意: 定制 vim 的插件(pack/start)在 vimrc 之后才加载,
-      " 所以 lsp# 函数只能在 VimEnter 之后调用, 否则 E117.
+      " ── vim-lsp (须在 VimEnter 后注册) ──
       function! s:on_lsp_buffer_enabled() abort
         setlocal omnifunc=lsp#complete
         setlocal signcolumn=yes
@@ -118,31 +155,28 @@
         endif
       endfunction
 
-      " 插件加载完成后注册所有 LSP (VimEnter 时 pack 已就绪)
       autocmd VimEnter * ++once call s:register_lsp()
 
-      " ═══ asyncomplete — LSP 自动补全 ═══
-      " 注意: 不要映射 Tab — 它与 UltiSnips 的展开/跳转冲突.
-      " 补全菜单用 Ctrl-N/Ctrl-P 选择, Enter/<C-y> 确认
+      " ── asyncomplete (不要映射 Tab) ──
       set completeopt=menuone,noinsert,noselect
       let g:asyncomplete_auto_popup = 1
       let g:asyncomplete_auto_completeopt = 1
       imap <C-Space> <Plug>(asyncomplete_force_refresh)
 
-      " ═══ vim-visual-multi — 多光标 ═══
+      " ── 其它 ──
       let g:VM_show_matches = 0
-
-      " ═══ vim-surround — ys/cs/ds 成对符号 ═══
-
-      " ═══ vim-wildfire — 默认 Enter 扩展 / BS 收缩 ═══
-
-      " ═══ fcitx.vim — insert 退出自动切英文 ═══
       if executable('fcitx5-remote')
         let g:fcitx5_remote = 'fcitx5-remote'
       endif
     '';
   };
 
-  # UltiSnips snippet 文件 → ~/.vim/UltiSnips/typst.snippets
+  # amix 运行时 (~/.vim_runtime) — vimrcs/ + my_plugins 等
+  home.file.".vim_runtime" = {
+    source = amix;
+    recursive = true;
+  };
+
+  # UltiSnips snippet 文件
   home.file.".vim/UltiSnips/typst.snippets".source = ./vim/ultisnips/typst.snippets;
 }
