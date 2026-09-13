@@ -11,7 +11,7 @@
       font_size 14.0
 
       # 光标
-      cursor_shape beam
+      # 光标: 不强制形状, 交给应用/编辑器控制 (vim normal=方块)
       cursor_blink_interval 0
       shell_integration enabled
 

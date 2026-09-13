@@ -68,6 +68,15 @@ in
       endtry
 
       " ═══════════════════════════════════════════
+      "  光标形状: normal=方块, insert=竖线
+      " ═══════════════════════════════════════════
+      set guicursor=n-v-c:block,i-ci-ve:ver25,r-cr:hor20,o:hor50
+      " kitty/wezterm 等支持 DECSCUSR 的终端
+      let &t_SI = "\e[5 q"   " insert: 竖线
+      let &t_SR = "\e[3 q"   " replace: 下划线
+      let &t_EI = "\e[1 q"   " normal: 方块
+
+      " ═══════════════════════════════════════════
       "  UltiSnips — typst snippets (jskherman)
       " ═══════════════════════════════════════════
       let g:UltiSnipsExpandTrigger="<Tab>"
