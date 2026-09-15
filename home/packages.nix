@@ -74,7 +74,6 @@
     nautilus
     localsend
     papers
-    wev
     nerd-fonts.jetbrains-mono
     maple-mono.NF-CN
     ibm-plex
