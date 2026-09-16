@@ -14,13 +14,28 @@ let
   # 无法在 vimrc 定义 (E746), typst-vim 也只在 autoload/typst.vim 提供别的函数,
   # 若我们另建同名 autoload 文件会遮蔽 typst-vim 的功能。
   # 故在构建时把依赖名改为普通函数 TypstInMath (vimrc 中定义)。
-  typst-snippets = pkgs.runCommand "typst-ultisnips-snippets" { } ''
+  typst-snippets = pkgs.runCommand "typst-ultisnips-snippets" { nativeBuildInputs = [ pkgs.python3 ]; } ''
     mkdir -p $out
-    sed 's/typst#in_mode/TypstInMath/g' \
-      ${pkgs.fetchurl {
-        url = "https://raw.githubusercontent.com/jskherman/dotfiles-v1/4d6d95a249d68c7ebc4b104375b04c53a42e9987/nvim/UltiSnips/typst.snippets";
-        hash = "sha256-k1xpt/o3Gl03lsoou1XABTSYAQfYddtNL05Ry0nP3Ik=";
-      }} > $out/typst.snippets
+    cp ${pkgs.fetchurl {
+      url = "https://raw.githubusercontent.com/jskherman/dotfiles-v1/4d6d95a249d68c7ebc4b104375b04c53a42e9987/nvim/UltiSnips/typst.snippets";
+      hash = "sha256-k1xpt/o3Gl03lsoou1XABTSYAQfYddtNL05Ry0nP3Ik=";
+    }} $out/typst.snippets
+    chmod u+w $out/typst.snippets
+
+    # UltiSnips 4.0 的 context "math()" 是 Python 求值, 而 vim.eval()
+    # 返回字符串 "0"/"1" —— bool("0") 为真, 导致上下文永远成立
+    # (数学 snippet 在文本环境也触发)。此处改为 int() 转换。
+    python3 - "$out/typst.snippets" <<'PY'
+import sys
+p = sys.argv[1]
+s = open(p).read()
+s = s.replace('typst#in_mode', 'TypstInMath')
+s = s.replace(
+    'return vim.eval(\'TypstInMath("math")\')',
+    'return int(vim.eval(\'TypstInMath("math")\'))',
+)
+open(p, 'w').write(s)
+PY
   '';
 in
 {
@@ -90,10 +105,9 @@ in
       " jskherman snippets 的 math() helper 需要此函数:
       " 判断光标是否位于 $...$ 数学模式内 (普通函数名, 避免 E746)
       function! TypstInMath(mode) abort
-        let l:line = getline('.')
-        let l:before = strpart(l:line, 0, col('.') - 1)
-        let l:clean = substitute(l:before, "\\\$", "", "g")
-        return (len(split(l:clean, "$", 1)) - 1) % 2 == 1
+        " 判断光标前是否处于 $...$ 内: 字面 $ 个数为奇数
+        let l:before = strpart(getline('.'), 0, col('.') - 1)
+        return (len(split(l:before, "\\$", 1)) - 1) % 2 == 1
       endfunction
 
       " ═══════════════════════════════════════════
