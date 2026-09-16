@@ -48,6 +48,9 @@ in
       # ── UltiSnips + typst 支持 ──
       ultisnips
       typst-vim
+
+      # ── 中英输入自动切换 ──
+      fcitx-vim
     ];
 
     extraConfig = ''
@@ -92,6 +95,14 @@ in
         let l:clean = substitute(l:before, "\\\$", "", "g")
         return (len(split(l:clean, "$", 1)) - 1) % 2 == 1
       endfunction
+
+      " ═══════════════════════════════════════════
+      "  输入法: 退出 insert 自动切英文, 进入恢复中文
+      "  (fcitx.vim 插件; 需要 fcitx5 在运行)
+      " ═══════════════════════════════════════════
+      if executable('fcitx5-remote')
+        let g:fcitx5_remote = 'fcitx5-remote'
+      endif
     '';
   };
 
