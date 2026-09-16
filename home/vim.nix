@@ -100,7 +100,7 @@ in
       let g:UltiSnipsExpandTrigger="<Tab>"
       let g:UltiSnipsJumpForwardTrigger="<Tab>"
       let g:UltiSnipsJumpBackwardTrigger="<S-Tab>"
-      let g:UltiSnipsSnippetDirectories=["UltiSnips"]
+      let g:UltiSnipsSnippetDirectories=["UltiSnips", "typst-extra"]
 
       " jskherman snippets 的 math() helper 需要此函数:
       " 判断光标是否位于 $...$ 数学模式内 (普通函数名, 避免 E746)
@@ -128,4 +128,7 @@ in
 
   # jskherman 的 typst snippets → ~/.vim/UltiSnips/typst.snippets
   home.file.".vim/UltiSnips/typst.snippets".source = "${typst-snippets}/typst.snippets";
+
+  # 自定义补充 snippets (两个 tab stop 的 $..$ 等)
+  home.file.".vim/typst-extra/typst.snippets".source = ./vim/typst-extra.snippets;
 }

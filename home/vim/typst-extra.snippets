@@ -1,0 +1,27 @@
+# ═══ 自定义 typst snippets (补充 jskherman) ═══
+# 需求: $光标1$光标2  以及  $ 光标1 $光标2
+# Tab 1: 光标在 $...$ 中间;  Tab 2: 光标在结尾 $ 之后
+
+# 行内数学: $|$  → 输入内容 → Tab → 结尾 $ 之后
+snippet mki "行内数学 $..$ (停1中间, 停2结尾$后)" i
+$${1}$${0}
+endsnippet
+
+# 块数学(带空格): $ | $  → 同上
+snippet mkb "块数学 $ .. $ (停1中间, 停2结尾$后)" i
+$ ${1} $${0}
+endsnippet
+
+# 带括号的数学(常用): ($1) 且结尾可继续
+snippet par "圆括号 ()" i
+(${1})${0}
+endsnippet
+
+# 上标/下标: 括号包裹, Tab 跳出
+snippet pw "上标 ^()" i
+^(${1})${0}
+endsnippet
+
+snippet sub "下标 _()" i
+_(${1})${0}
+endsnippet
