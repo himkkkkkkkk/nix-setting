@@ -15,5 +15,6 @@
     ./modules/nvidia.nix
     ./modules/nix-ld.nix
     ./modules/fonts.nix
+    ./modules/cuda.nix
   ];
 }
