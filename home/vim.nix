@@ -59,6 +59,7 @@ in
       editorconfig-vim
       rust-vim
       vim-surround
+      lightline-ale
 
       # ── UltiSnips + typst 支持 ──
       ultisnips
@@ -207,6 +208,52 @@ in
 
       " ALE 也开启补全 (amix 自带, 作为补充)
       let g:ale_completion_enabled = 1
+
+      " ═══════════════════════════════════════════
+      "  Haskell: 自动启用 HLint (ALE 内置 linter)
+      " ═══════════════════════════════════════════
+      let g:ale_linters = {
+            \ 'haskell': ['hlint', 'hls'],
+            \ }
+      " 输入时即自动检查, 延迟 500ms
+      let g:ale_lint_on_text_changed = 'always'
+      let g:ale_lint_delay = 500
+      " 保存时也检查
+      let g:ale_lint_on_save = 1
+
+      " 可选: 保存时自动格式化 (ormolu) / 应用 hlint 建议
+      let g:ale_fixers = {
+            \ 'haskell': ['ormolu'],
+            \ }
+      " 取消下一行注释即可在保存时自动修复/格式化
+      " let g:ale_fix_on_save = 1
+
+      " 查看 HLint 详情
+      nmap <leader>ad :ALEDetail<CR>
+      nmap <leader>ah :ALEHints<CR>
+
+      " 显示 sign 栏 (ALE 警告标记可见)
+      set signcolumn=yes
+      " 光标停在该行时在命令行显示信息
+      let g:ale_echo_cursor = 1
+
+      " lightline 状态栏显示 ALE 计数 (E:0 W:1)
+      let g:lightline = {
+            \ 'active': {
+            \   'left':  [['mode', 'paste'], ['readonly', 'filename', 'modified']],
+            \   'right': [['lineinfo'], ['percent'], ['fileformat', 'fileencoding', 'filetype'], ['linter_checking', 'linter_errors', 'linter_warnings', 'linter_infos']],
+            \ },
+            \ 'component_function': {
+            \   'linter_checking': 'lightline#ale#checking',
+            \   'linter_infos': 'lightline#ale#infos',
+            \   'linter_warnings': 'lightline#ale#warnings',
+            \   'linter_errors': 'lightline#ale#errors',
+            \ },
+            \ }
+      let g:lightline#ale#indicator_checking = "\uf110"
+      let g:lightline#ale#indicator_warnings = "W:"
+      let g:lightline#ale#indicator_errors = "E:"
+      let g:lightline#ale#indicator_infos = "I:"
     '';
   };
 

@@ -97,6 +97,7 @@
     clang
     cmake
     ghc
+    hlint
     texlive.combined.scheme-full
     typst
     zed-editor
