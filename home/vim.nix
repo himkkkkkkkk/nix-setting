@@ -206,7 +206,7 @@ in
       let g:asyncomplete_auto_completeopt = 1
       imap <C-Space> <Plug>(asyncomplete_force_refresh)
 
-      " ALE 也开启补全 (amix 自带, 作为补充)
+      " ALE: 补全 + Haskell 自动 lint (hlint)
       let g:ale_completion_enabled = 1
 
       " ═══════════════════════════════════════════
@@ -228,9 +228,13 @@ in
       " 取消下一行注释即可在保存时自动修复/格式化
       " let g:ale_fix_on_save = 1
 
-      " 查看 HLint 详情
-      nmap <leader>ad :ALEDetail<CR>
-      nmap <leader>ah :ALEHints<CR>
+      " 查看 ALE / HLint 信息 (amix 已占用 ,a/b/c/d/... 所以用 ,i 前缀)
+      nmap <leader>id :ALEDetail<CR>
+      nmap <leader>in :ALENext<CR>
+      nmap <leader>ip :ALEPrevious<CR>
+      nmap <leader>ie :ALEToggle<CR>
+      nmap <leader>io :ALEDocumentation<CR>
+      nmap <leader>il :ALELint<CR>
 
       " 显示 sign 栏 (ALE 警告标记可见)
       set signcolumn=yes
