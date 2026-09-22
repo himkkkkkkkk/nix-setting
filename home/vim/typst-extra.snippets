@@ -25,3 +25,13 @@ endsnippet
 snippet sub "下标 _()" i
 _(${1})${0}
 endsnippet
+
+# 矩阵转置: A tp -> A^(tack.b)   (i 标志: 可在词内匹配, 支持后缀)
+snippet tp "矩阵转置 ^(tack.b)" i
+^(tack.b)$0
+endsnippet
+
+# 向量加粗: bo -> bold()  (光标在括号内)
+snippet bo "向量加粗 bold(…)" i
+bold(${1})${0}
+endsnippet
