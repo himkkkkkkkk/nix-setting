@@ -98,6 +98,35 @@
     cmake
     ghc
     hlint
+
+    # R + 常用包 (含 ggplot2 等; rWrapper 会自动设置 R_LIBS)
+    (rWrapper.override {
+      packages = with rPackages; [
+        # tidyverse 核心
+        ggplot2
+        dplyr
+        tidyr
+        readr
+        purrr
+        tibble
+        stringr
+        forcats
+        # 数据处理
+        data_table
+        lubridate
+        janitor
+        # 绘图扩展
+        patchwork
+        scales
+        # 报告 / 文档 (knit → PDF/HTML)
+        knitr
+        rmarkdown
+        # LSP (vim-lsp 自动检测) 与 Jupyter 内核
+        languageserver
+        IRkernel
+      ];
+    })
+    radian               # 更好的 R 控制台 (语法高亮/补全)
     texlive.combined.scheme-full
     typst
     zed-editor
