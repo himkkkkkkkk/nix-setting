@@ -76,6 +76,8 @@
     papers
     libreoffice-fresh
     hunspellDicts.en_US
+    vulkan-loader
+    vulkan-tools
     nerd-fonts.jetbrains-mono
     maple-mono.NF-CN
     ibm-plex

@@ -20,6 +20,12 @@
   home.sessionVariables = {
     SAL_USE_VCLPLUGIN = "gtk3";
     DICPATH = "${pkgs.hunspellDicts.en_US}/share/hunspell";
+
+    # Vulkan loader (libvulkan.so.1) 位于此目录。
+    # cargo 构建的程序 (如 burn/cubecl 的 wgpu 应用) 不带 nix rpath,
+    # 需要此变量才能 dlopen 到 libvulkan, 否则报
+    # "No possible adapter available for backend"。
+    LD_LIBRARY_PATH = "/run/opengl-driver/lib";
   };
 
   # niri compositor config
