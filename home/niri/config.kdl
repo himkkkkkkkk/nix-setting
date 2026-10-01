@@ -31,6 +31,22 @@ input {
     focus-follows-mouse
 }
 
+// ── 显示器 ──
+// 整数缩放 (2.0) 最清晰; 小数缩放 (1.5/1.75) 会让不支持
+// fractional-scale 的应用 (XWayland 等) 被位图缩放而发糊。
+output "eDP-1" {
+    // 内置屏 BOE 2560x1600 (197 PPI)
+    // 2.0 = 1280x800 逻辑分辨率 (最清晰, 类似 MacBook "looks like")
+    // 想要更多空间可改成 1.5 (逻辑 1706x1066, 但部分应用会糊)
+    scale 2.0
+    variable-refresh-rate
+}
+
+output "HDMI-A-1" {
+    // 外接 4K 3840x2160 (180 PPI) → 2.0 = 1920x1080 逻辑, 整数缩放最清晰
+    scale 2.0
+}
+
 // Overview (Mod+O)
 overview {
     zoom 0.5

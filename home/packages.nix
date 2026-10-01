@@ -102,6 +102,8 @@
     # R + 常用包 (含 ggplot2 等; rWrapper 会自动设置 R_LIBS)
     (rWrapper.override {
       packages = with rPackages; [
+        survey
+        sampling
         # tidyverse 核心
         ggplot2
         dplyr
