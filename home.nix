@@ -16,6 +16,12 @@
   home.homeDirectory = "/home/Kazusa";
   home.stateVersion = "26.05";
 
+  # LibreOffice: Wayland (niri) 下使用 GTK3 后端 + 英文拼写词典
+  home.sessionVariables = {
+    SAL_USE_VCLPLUGIN = "gtk3";
+    DICPATH = "${pkgs.hunspellDicts.en_US}/share/hunspell";
+  };
+
   # niri compositor config
   xdg.configFile."niri/config.kdl".source = ./home/niri/config.kdl;
 

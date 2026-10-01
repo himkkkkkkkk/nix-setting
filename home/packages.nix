@@ -74,6 +74,8 @@
     nautilus
     localsend
     papers
+    libreoffice-fresh
+    hunspellDicts.en_US
     nerd-fonts.jetbrains-mono
     maple-mono.NF-CN
     ibm-plex
