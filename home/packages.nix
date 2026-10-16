@@ -94,6 +94,7 @@
       pip
       kaggle
       huggingface-hub
+      hf-transfer        # 加速 hf 下载 (配 HF_HUB_ENABLE_HF_TRANSFER=1)
     ]))
     uv
     cargo

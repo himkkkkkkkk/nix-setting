@@ -26,6 +26,11 @@
     # 需要此变量才能 dlopen 到 libvulkan, 否则报
     # "No possible adapter available for backend"。
     LD_LIBRARY_PATH = "/run/opengl-driver/lib";
+
+    # Hugging Face: 国内直连被墙, 使用镜像 + 加速下载
+    # (若要改用代理, 删掉 HF_ENDPOINT 并设 HTTPS_PROXY=http://127.0.0.1:7897)
+    HF_ENDPOINT = "https://hf-mirror.com";
+    HF_HUB_ENABLE_HF_TRANSFER = "1";
   };
 
   # niri compositor config
