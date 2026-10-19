@@ -108,6 +108,9 @@ in
       let g:UltiSnipsJumpBackwardTrigger="<S-Tab>"
       let g:UltiSnipsSnippetDirectories=["UltiSnips", "typst-extra"]
 
+      " Koka: .kk 文件识别为 koka (供 vim-lsp 启用)
+      au BufNewFile,BufRead *.kk setfiletype koka
+
       " jskherman snippets 的 math() helper 需要此函数:
       " 判断光标是否位于 $...$ 数学模式内 (普通函数名, 避免 E746)
       function! TypstInMath(mode) abort
@@ -194,6 +197,14 @@ in
                 \ 'name': 'haskell-language-server',
                 \ 'cmd': {server_info->['haskell-language-server', '--lsp']},
                 \ 'allowlist': ['haskell'],
+                \ })
+        endif
+        " Koka (.kk) — 编译器内建 LSP
+        if executable('koka')
+          call lsp#register_server({
+                \ 'name': 'koka',
+                \ 'cmd': {server_info->['koka', '--language-server']},
+                \ 'allowlist': ['koka'],
                 \ })
         endif
       endfunction

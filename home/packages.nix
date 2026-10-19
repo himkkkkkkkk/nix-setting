@@ -103,6 +103,7 @@
     cmake
     ghc
     hlint
+    koka                 # Koka 函数式语言 (含内建 LSP)
 
     # R + 常用包 (含 ggplot2 等; rWrapper 会自动设置 R_LIBS)
     (rWrapper.override {
