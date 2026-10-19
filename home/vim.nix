@@ -199,11 +199,11 @@ in
                 \ 'allowlist': ['haskell'],
                 \ })
         endif
-        " Koka (.kk) — 编译器内建 LSP
+        " Koka (.kk) — 编译器内建 LSP (注意: 需要 --lsstdio, 否则默认走 TCP:6061)
         if executable('koka')
           call lsp#register_server({
                 \ 'name': 'koka',
-                \ 'cmd': {server_info->['koka', '--language-server']},
+                \ 'cmd': {server_info->['koka', '--language-server', '--lsstdio']},
                 \ 'allowlist': ['koka'],
                 \ })
         endif
