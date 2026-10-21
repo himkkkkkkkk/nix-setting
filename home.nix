@@ -10,6 +10,7 @@
     ./home/display.nix
     ./home/pi.nix
     ./home/vim.nix
+    ./home/dsh.nix
   ];
 
   home.username = "Kazusa";

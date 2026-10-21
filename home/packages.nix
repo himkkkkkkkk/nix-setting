@@ -84,6 +84,7 @@
 
     # Coding agent & Node.js toolchain (from unstable channel)
     unstable.pi-coding-agent
+    unstable.deepseek-harness   # DeepSeek Harness (dsh)
     unstable.nodejs
     unstable.pnpm
 
