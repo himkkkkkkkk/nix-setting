@@ -12,7 +12,21 @@ let
     mkdir -p $out/bin $out/lib
     printf 'INPUT(%s/lib/libuv.so)\n' ${pkgs.libuv} > $out/lib/libuv.a
 
+    # 修补 kklib.h: glibc 2.44 的 features.h 已定义 _POSIX_C_SOURCE
+    # (202405L), kklib.h 再次定义为 200809L 会产生 redefined 警告。
+    # 这里复制一份 share 树并加上 #ifndef 保护。
+    mkdir -p $out/share/koka
+    cp -rL ${unstable.koka}/share/koka/v3.2.9 $out/share/koka/
+    chmod -R u+w $out/share/koka/v3.2.9
+    substituteInPlace $out/share/koka/v3.2.9/kklib/include/kklib.h \
+      --replace-fail \
+        '#define _POSIX_C_SOURCE     200809L' \
+        '#ifndef _POSIX_C_SOURCE
+#define _POSIX_C_SOURCE     200809L
+#endif'
+
     makeWrapper ${unstable.koka}/bin/koka $out/bin/koka \
+      --add-flags "--sharedir=$out/share/koka/v3.2.9" \
       --add-flags "--ccincdir=${pkgs.libuv.dev}/include" \
       --add-flags "--cclibdir=$out/lib" \
       --add-flags "--cclinkopts=-Wl,-rpath,${pkgs.libuv}/lib"
