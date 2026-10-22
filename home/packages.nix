@@ -1,5 +1,25 @@
 { lib, config, pkgs, unstable, ... }:
 
+let
+  # Koka 3.2.9 (unstable) + libuv, 供 std/async 使用。
+  # 注意: koka 的 unix CC 配置寻找的是静态库 libuv.a
+  # (源码 Options.hs: ccLibFile = \lib -> "lib" ++ lib ++ ".a"),
+  # 而 nixpkgs 的 libuv 只提供 .so, 因此生成一个 GNU ld linker
+  # script 充当 libuv.a, 指向真正的 libuv.so。
+  kokaWithLibuv = pkgs.runCommand "koka-with-libuv" {
+    nativeBuildInputs = [ pkgs.makeWrapper ];
+  } ''
+    mkdir -p $out/bin $out/lib
+    printf 'INPUT(%s/lib/libuv.so)\n' ${pkgs.libuv} > $out/lib/libuv.a
+
+    makeWrapper ${unstable.koka}/bin/koka $out/bin/koka \
+      --add-flags "--ccincdir=${pkgs.libuv.dev}/include" \
+      --add-flags "--cclibdir=$out/lib" \
+      --add-flags "--cclinkopts=-Wl,-rpath,${pkgs.libuv}/lib"
+
+    ln -s ${unstable.koka}/bin/koka-plain $out/bin/koka-plain
+  '';
+in
 {
   home.packages = with pkgs; [
     # File manager
@@ -104,7 +124,8 @@
     cmake
     ghc
     hlint
-    koka                 # Koka 函数式语言 (含内建 LSP)
+    kokaWithLibuv                 # Koka 3.2.9 + libuv (std/async 可用)
+    libuv                         # C 库, 供 koka 及其他项目
 
     # R + 常用包 (含 ggplot2 等; rWrapper 会自动设置 R_LIBS)
     (rWrapper.override {
